@@ -1,60 +1,29 @@
-document.addEventListener('DOMContentLoaded', function () {
-  document.getElementById('goButton').addEventListener('click', function() {
-    const websites = [
-      "https://oskarstallberg.com/Townscraper",
-      "https://tv.garden",
-      "https://lostgamer.io",
-      "https://pointerpointer.com",
-      "https://driveandlisten.herokuapp.com",
-      "https://mrdoob.com/",
-      "https://slowroads.io",
-      "https://virtualvacation.us",
-      "https://www.emulatorgames.online/",
-      "https://www.ocearch.org/",
-      "https://www.planyourroom.com/",
-      "https://huggingface.co/",
-      "https://timemap.org/",
-      "https://spottyedrowingchild.com/",
-      "https://whatsmystarbucksname.com/",
-      "https://lookingatsomething.com/",
-      "https://screamintothevoid.com/",
-      "https://geo-fs.com/",
-      "https://yarn.co/",
-      "https://sites.google.com/view/nextbitgames/home",
-      "https://playglenn.com/",
-      "https://kickassapp.com/",
-      "https://ismycomputeron.com/",
-      "https://dood.al/pinktrombone/",
-      "https://www.retrogames.cc/",
-      "https://zty.pe/",
-      "https://nzp.gay/",
-      "https://heeeeeeeey.com/",
-      "https://theuselessweb.com/",
-      "https://staggeringbeauty.com/",
-      "https://thispersondoesnotexist.com/",
-      "https://mondrianandme.com/",
-      "https://ncase.me/ballot/",
-      "https://neal.fun/draw-perfect-circle/",
-      "https://longdogechallenge.com/",
-      "https://paint.toys/",
-      "https://raining.fm/",
-      "https://findtheinvisiblecow.com/",
-      "https://dinosaurgame.io/",
-      "https://koalastothemax.com/",
-      "https://websim.com/",
-      "https://pixelsfighting.com/",
-      "https://procatinator.com/",
-      "https://toobigtouse.com/",
-      "https://gravitypoints.com/",
-      "https://cat-bounce.com/",
-      "https://zoomquilt.org/",
-      "https://ninjaflex.com/",
-      "https://trypap.com/",
-      "https://crouton.net/"
-    ];
+document.addEventListener('DOMContentLoaded', () => {
+  const button = document.getElementById('goButton');
+  const status = document.getElementById('status');
+  const KEY = 'webRouletteSeen';
 
-    const randomIndex = Math.floor(Math.random() * websites.length);
-    const randomWebsite = websites[randomIndex];
-    chrome.tabs.create({ url: randomWebsite });
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; }
+  }
+  function save(seen) {
+    try { localStorage.setItem(KEY, JSON.stringify(seen)); } catch {}
+  }
+
+  status.textContent = `${WEBSITES.length} sites in the wheel`;
+
+  button.addEventListener('click', () => {
+    // Pick from sites not yet visited; reset once the whole list has been used.
+    let seen = load().filter(u => WEBSITES.includes(u));
+    let pool = WEBSITES.filter(u => !seen.includes(u));
+    if (pool.length === 0) { seen = []; pool = WEBSITES; }
+
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    seen.push(pick);
+    save(seen);
+
+    button.classList.add('spin');
+    chrome.tabs.create({ url: pick });
+    setTimeout(() => button.classList.remove('spin'), 500);
   });
 });
