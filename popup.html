@@ -1,24 +1,19 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <title>Web Roulette</title>
-  <script src="popup.js"></script>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 10px;
-      text-align: center;
-    }
-    button {
-      padding: 10px 20px;
-      font-size: 16px;
-      cursor: pointer;
-    }
-  </style>
+  <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-  <h2>Feeling Adventurous?</h2>
-  <button id="goButton">Take Me to a Random Website</button>
+  <main>
+    <div class="wheel" aria-hidden="true">🎲</div>
+    <h1>Feeling adventurous?</h1>
+    <p class="sub">One click. One random corner of the internet.</p>
+    <button id="goButton">Spin the wheel</button>
+    <p id="status" class="status"></p>
+  </main>
+  <script src="sites.js"></script>
+  <script src="popup.js"></script>
 </body>
 </html>

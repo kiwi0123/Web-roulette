@@ -1,0 +1,41 @@
+:root {
+  --bg1: #1b1f3b;
+  --bg2: #3a1c71;
+  --accent: #ff6b9d;
+  --accent2: #ffb86c;
+  --text: #f5f3ff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  width: 300px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: linear-gradient(145deg, var(--bg1), var(--bg2));
+}
+main { padding: 24px 20px 18px; text-align: center; }
+.wheel { font-size: 44px; line-height: 1; margin-bottom: 8px; }
+h1 { margin: 0 0 4px; font-size: 20px; font-weight: 700; }
+.sub { margin: 0 0 18px; font-size: 13px; opacity: .75; }
+button {
+  width: 100%;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #2a1240;
+  cursor: pointer;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  box-shadow: 0 4px 14px rgba(255, 107, 157, .4);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+button:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(255, 107, 157, .55); }
+button:active { transform: translateY(0) scale(.98); }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+button.spin { animation: pulse .5s ease; }
+@keyframes pulse { 50% { transform: scale(1.04); } }
+.status { margin: 14px 0 0; font-size: 11px; opacity: .55; }
+@media (prefers-reduced-motion: reduce) {
+  button, button.spin { transition: none; animation: none; }
+}
